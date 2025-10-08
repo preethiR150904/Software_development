@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be Mine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #555;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff6b6b;
+            transform: rotate(45deg);
+            opacity: 0;
+            animation: floatHeart 8s linear infinite;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+        
+        .proposal-types {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .proposal-btn {
+            padding: 12px 25px;
+            background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .proposal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .proposal-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .proposal-display {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+            position: relative;
+        }
+        
+        .proposal-text {
+            font-size: 1.4rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .response-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .response-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(to right, #4caf50, #8bc34a);
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        .no-btn {
+            background: linear-gradient(to right, #f44336, #ff9800);
+            color: white;
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        }
+        
+        .response-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                top: 100%;
+                opacity: 1;
+            }
+            100% {
+                top: -20px;
+                opacity: 0;
+            }
+        }
+        
+        @keyframes celebrate {
+            0% {
+                transform: translateY(0) rotate(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+            
+            .proposal-btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .proposal-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Will You Be Mine?</h1>
+        <p>My dearest, every moment with you is special. You've filled my life with joy and love beyond measure.</p>
+        <p>Choose how you'd like me to propose:</p>
+        
+        <div class="proposal-types">
+            <button class="proposal-btn" onclick="showProposal('romantic')">Romantic</button>
+            <button class="proposal-btn" onclick="showProposal('funny')">Funny</button>
+            <button class="proposal-btn" onclick="showProposal('poetic')">Poetic</button>
+            <button class="proposal-btn" onclick="showProposal('direct')">Direct</button>
+        </div>
+        
+        <div class="proposal-display">
+            <p class="proposal-text" id="proposal-text">Select a proposal style above</p>
+            <div class="response-buttons hidden" id="response-buttons">
+                <button class="response-btn yes-btn" onclick="respond(true)">Yes!</button>
+                <button class="response-btn no-btn" onclick="respond(false)">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="hearts-container" id="hearts-container"></div>
+    <div class="celebration" id="celebration"></div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const heartCount = 25;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Random position and delay
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Different proposal texts
+        const proposals = {
+            romantic: "My love, from the moment I met you, I knew you were special. You've filled my life with joy and meaning. Will you make me the happiest person alive and be my forever love?",
+            funny: "I promise to always share my fries with you, even the crispy ones! So what do you say? Will you be my partner-in-crime and my forever Valentine?",
+            poetic: "If I were to write a story about us, it would be an epic tale of love and adventure. Will you be the co-author of my life's story and my eternal love?",
+            direct: "I don't need fancy words. I just need you. Will you be mine?"
+        };
+        
+        // Show the selected proposal
+        function showProposal(type) {
+            const proposalText = document.getElementById('proposal-text');
+            const responseButtons = document.getElementById('response-buttons');
+            
+            proposalText.textContent = proposals[type];
+            responseButtons.classList.remove('hidden');
+        }
+        
+        // Handle response
+        function respond(yes) {
+            const proposalText = document.getElementById('proposal-text');
+            const responseButtons = document.getElementById('response-buttons');
+            const celebration = document.getElementById('celebration');
+            
+            if (yes) {
+                proposalText.innerHTML = "You've made me the happiest person in the world!<br>I love you with all my heart! 💖";
+                responseButtons.classList.add('hidden');
+                
+                // Create celebration animation
+                for (let i = 0; i < 100; i++) {
+                    setTimeout(() => {
+                        createCelebrationElement();
+                    }, i * 50);
+                }
+            } else {
+                proposalText.innerHTML = "I'll always be here waiting.<br>My heart is yours whenever you're ready. 💕";
+                // Hide the no button to prevent multiple clicks
+                document.querySelector('.no-btn').style.display = 'none';
+                setTimeout(() => {
+                    responseButtons.classList.add('hidden');
+                    document.querySelector('.no-btn').style.display = 'block';
+                }, 3000);
+            }
+        }
+        
+        // Create celebration elements
+        function createCelebrationElement() {
+            const celebration = document.getElementById('celebration');
+            const types = ['heart', 'circle', 'square'];
+            const colors = ['#ff6b6b', '#4caf50', '#2196f3', '#ff9800', '#9c27b0'];
+            
+            const element = document.createElement('div');
+            const type = types[Math.floor(Math.random() * types.length)];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            element.style.position = 'absolute';
+            element.style.bottom = '0';
+            element.style.left = Math.random() * 100 + '%';
+            element.style.width = '20px';
+            element.style.height = '20px';
+            element.style.backgroundColor = color;
+            element.style.animation = 'celebrate 2s linear forwards';
+            
+            if (type === 'heart') {
+                element.style.background = 'transparent';
+                element.style.border = 'none';
+                element.style.width = '20px';
+                element.style.height = '20px';
+                element.style.transform = 'rotate(45deg)';
+                element.style.backgroundColor = color;
+                
+                const before = document.createElement('div');
+                before.style.content = '';
+                before.style.width = '20px';
+                before.style.height = '20px';
+                before.style.background = color;
+                before.style.borderRadius = '50%';
+                before.style.position = 'absolute';
+                before.style.top = '-10px';
+                before.style.left = '0';
+                
+                const after = document.createElement('div');
+                after.style.content = '';
+                after.style.width = '20px';
+                after.style.height = '20px';
+                after.style.background = color;
+                after.style.borderRadius = '50%';
+                after.style.position = 'absolute';
+                after.style.top = '0';
+                after.style.left = '-10px';
+                
+                element.appendChild(before);
+                element.appendChild(after);
+            } else if (type === 'circle') {
+                element.style.borderRadius = '50%';
+            }
+            
+            celebration.appendChild(element);
+            
+            // Remove element after animation completes
+            setTimeout(() => {
+                element.remove();
+            }, 2000);
+        }
+        
+        // Initialize the page
+        window.onload = function() {
+            createHearts();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CSS properties</title>
+        <style>
+            /* body{
+                background: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFyzF9f14FPVusnVFqU-iCXkCnrfdOvy8-6A&s); 
+                background-repeat: no-repeat;
+                background-attachment: fixed;
+                background-position: center;
+                background-size: cover;
+            }   */  /* image properties */
+            #demo{
+                color: red;
+                text-align: justify;
+                text-decoration: underline;
+                text-transform: capitalize;
+            }
+            #demo2{
+                font-family: serif;
+                font-style: italic;
+            }
+            p.normal{
+                font-style: normal;
+            }
+            p.italic{
+                font-style: italic;
+            }
+            p.oblique{
+                font-style: oblique;
+            }
+            h1{
+                font-size: 32px;
+            }
+            p.small-caps{
+                font-variant: small-caps;
+            }
+            h2:hover{
+                color: red;
+                background-color: greenyellow;
+            }
+            a:active{
+                color: green;
+            }
+            a:visited{
+                color: blueviolet;
+            }
+            a:link{
+                color: plum;
+            }
+            h1:first-child{
+                text-indent: 200px;
+                color: mediumvioletred;
+            }
+            h1.border{
+                /* border-top: 20px solid purple;
+                border-bottom: 20px solid hotpink;
+                border-left: 20px solid chartreuse;
+                border-right: 20px solid gold; */
+
+                /* border-width: 5px; */
+                border-width: 40px 40px 40px 40px; /*top right bottom left*/
+                border-style: double ridge dashed inset;
+                border-color: pink yellow greenyellow skyblue;
+                /* border-radius: 10px; */
+            }
+            h2.boxModel{
+                border-width: 5px;
+                border-style: solid;
+                border-color: mediumvioletred;
+                /* padding-top: 10px;
+                padding-left: 10px;
+                padding-bottom: 10px; */
+                /* padding: 10px 20px 30px 40px; */
+                padding: 10px;
+                /* margin-top: 50px;
+                margin-left: 20px;
+                margin-bottom: 20px;
+                margin-right: 20px; */
+                /* margin: 50px 40px 60px 30px; */
+                margin: 50px;
+            }
+        </style> 
+    </head>
+    <body>
+        <p id="demo">Welcome to css properties , before this we have completed HTML tutorial course.
+            Welcome to css properties , before this we have completed HTML tutorial course
+            Welcome to css properties , before this we have completed HTML tutorial course
+            Welcome to css properties , before this we have completed HTML tutorial course
+            Welcome to css properties , before this we have completed HTML tutorial course
+        </p><br>
+        <p id="demo2">Welcome to css properties , before this we have completed HTML tutorial course</p>
+        <h1>This is heading</h1>
+        <p class="normal"> This is paragraph in a normal style</p>
+        <p class="italic"> This is paragraph in a italic style</p>
+        <p class="oblique"> This is paragraph in a oblique style</p>
+        <p class="small-caps"> This is font-variant - small-caps</p>
+        <p style="font-weight: bold;">This is Bold</p>
+        <p style="font-weight: bolder;">This is Bolder</p>
+        <p style="font-weight: lighter;">This is Lighter</p>
+        <h1 style="text-decoration: underline;">Pseudo class</h1>
+        <h1>Hello world</h1>
+        <h2>This is an example of :hover pseudo class</h2>
+        <h3>Click the folling link to see the effect</h3>
+        <a href="https://www.google.com">Click the link for google</a>
+        <a href="#">Sample</a>
+        <div>
+            <h1>It is the first heading in div</h1>
+            <h1>It is the second heading in div</h1>
+        </div>
+        <h1 class="border">This is border</h1>
+        <h2 class="boxModel">This is box model</h2>
+    </body>
+</html>

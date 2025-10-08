@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preethi's Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #3498db;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .name {
+            color: #2ecc71;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .name:hover::after {
+            content: "Web Developer in Training";
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        
+        .subtitle {
+            color: #1a5276;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-top: 15px;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: white;
+            padding: 50px 0;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #3498db;
+            border-radius: 2px;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .red-paragraph {
+            color: #e74c3c;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            background-color: #ff9f43;
+            color: white;
+            padding: 3px 6px;
+            border-radius: 3px;
+        }
+        
+        .rtl-text {
+            direction: rtl;
+            font-size: 1.2rem;
+            margin: 25px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-right: 4px solid #3498db;
+            text-align: right;
+        }
+        
+        /* Images Section */
+        .images {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .image-card {
+            text-align: center;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .image-card img {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            text-align: center;
+            padding: 50px 0;
+            background: white;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .email-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .email-link:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .images {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .image-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <h1>Hello, I am <span class="name" title="Web Developer in Training">Preethi</span></h1>
+            <p class="subtitle">A passionate web development learner</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- About Section -->
+        <section class="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="red-paragraph">
+                        I am learning &lt;HTML&gt; &amp; &lt;CSS&gt; to build beautiful and responsive websites. 
+                        These technologies form the foundation of web development and allow me to create 
+                        structured, styled, and interactive web pages.
+                    </p>
+                    
+                    <p>I especially enjoy using <span class="highlight">CSS</span> to make websites visually appealing and user-friendly.</p>
+                    
+                    <div class="rtl-text">
+                        مرحبا! أنا متحمس لتعلم تطوير الويب وأنا أستمتع بإنشاء مواقع ويب جميلة.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Images Section -->
+            <div class="images">
+                <div class="image-card">
+                    <img src="https://cdn.worldvectorlogo.com/logos/html-1.svg" alt="HTML5 Logo">
+                    <p>HTML5 Logo</p>
+                </div>
+                
+                <div class="image-card">
+                    <img src="PREETHI R_PHOTO_half.jpg" alt="Profile Picture">
+                    <p>My Profile Picture</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section class="contact">
+            <h2 class="section-title">Get In Touch</h2>
+            <p>Feel free to reach out for collaborations or just to say hello!</p>
+            <a href="mailto:PREETHIRAJA@FORTUMARS.COM" class="email-link">Click here to email me</a>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Project - Portfolio Website</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 5px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7, #182848);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .site-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 5px 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Main Content Styles */
+        main {
+            padding: 30px;
+        }
+        
+        .section-title {
+            color: #4b6cb7;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        section {
+            margin-bottom: 30px;
+        }
+        
+        .student-profile {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #4b6cb7;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-info h2 {
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+        
+        .profile-info p {
+            margin-bottom: 8px;
+        }
+        
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        th {
+            background-color: #f1f7ff;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .grade-a {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .grade-b {
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .grade-c {
+            color: #f39c12;
+            font-weight: bold;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2d3436;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #4b6cb7, #182848);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Aside Styles */
+        aside {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4b6cb7;
+        }
+        
+        aside h3 {
+            margin-bottom: 15px;
+            color: #4b6cb7;
+        }
+        
+        .resources-list {
+            list-style: none;
+        }
+        
+        .resources-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .resources-list li:before {
+            content: "•";
+            color: #4b6cb7;
+            font-size: 20px;
+            position: absolute;
+            left: 0;
+        }
+        
+        .resources-list a {
+            color: #4b6cb7;
+            text-decoration: none;
+        }
+        
+        .resources-list a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: #2d3436;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .student-profile {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1 class="site-title">Student Portal</h1>
+            <nav>
+                <ul>
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Grades</a></li>
+                    <li><a href="#">Schedule</a></li>
+                    <li><a href="#">Resources</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Student Profile Section -->
+            <section>
+                <h2 class="section-title">Student Profile</h2>
+                <div class="student-profile">
+                    <img src="PREETHI R_PHOTO_half.jpg" alt="Student Profile" class="profile-img">
+                    <div class="profile-info">
+                        <h2>PREETHI RAJA</h2>
+                        <p><strong>Student ID:</strong> 7376221CS265</p>
+                        <p><strong>Program:</strong> Bachelor of Computer Science</p>
+                        <p><strong>Email:</strong> preethiraja@gmail.com</p>
+                        <p><strong>Enrollment Status:</strong> <i>Full-time</i></p>
+                        <p><strong>Academic Standing:</strong> <b>Good Standing</b></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Academic Performance Section -->
+            <section>
+                <h2 class="section-title">Academic Performance</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Instructor</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Data Structures & Algorithms</td>
+                            <td>Dr. Robert Chen</td>
+                            <td>92/100</td>
+                            <td class="grade-a">A</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <td>Web Development</td>
+                            <td>Prof. Sarah Williams</td>
+                            <td>88/100</td>
+                            <td class="grade-b">B+</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <td>Database Systems</td>
+                            <td>Dr. Michael Zhang</td>
+                            <td>95/100</td>
+                            <td class="grade-a">A</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <td>Software Engineering</td>
+                            <td>Prof. James Anderson</td>
+                            <td>76/100</td>
+                            <td class="grade-c">C+</td>
+                            <td>In Progress</td>
+                        </tr>
+                        <tr>
+                            <td>Computer Networks</td>
+                            <td>Dr. Emily Roberts</td>
+                            <td>84/100</td>
+                            <td class="grade-b">B</td>
+                            <td>In Progress</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Feedback Form Section -->
+            <section>
+                <h2 class="section-title">Course Feedback</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="course">Select Course:</label>
+                        <select id="course" name="course">
+                            <option value="">--Please choose a course--</option>
+                            <option value="dsa">Data Structures & Algorithms</option>
+                            <option value="webdev">Web Development</option>
+                            <option value="db">Database Systems</option>
+                            <option value="se">Software Engineering</option>
+                            <option value="networks">Computer Networks</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="instructor">Instructor Name:</label>
+                        <input type="text" id="instructor" name="instructor">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rating">Course Rating (1-10):</label>
+                        <input type="range" id="rating" name="rating" min="1" max="10" value="5">
+                        <output for="rating" id="ratingValue">5</output>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedback">Your Feedback:</label>
+                        <textarea id="feedback" name="feedback" placeholder="Please share your experience with this course..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email for follow-up:</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="consent" value="1">
+                            I consent to my feedback being used for course improvement
+                        </label>
+                    </div>
+                    
+                    <button type="submit">Submit Feedback</button>
+                </form>
+            </section>
+
+            <!-- Media Section -->
+            <section>
+                <h2 class="section-title">Introduction to Computer Science</h2>
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                    <iframe src="https://www.youtube.com/embed/8mAITcNt710" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen></iframe>
+                </div>
+                <p style="margin-top: 15px;"><i>This video provides an overview of fundamental Computer Science concepts that every student should know.</i></p>
+            </section>
+
+            <!-- Aside Section for Related Content -->
+            <aside>
+                <h3>Academic Resources</h3>
+                <ul class="resources-list">
+                    <li><a href="#">Library Database Access</a></li>
+                    <li><a href="#">Writing Center Appointment</a></li>
+                    <li><a href="#">Tutoring Schedule</a></li>
+                    <li><a href="#">Career Development Resources</a></li>
+                    <li><a href="#">Academic Calendar</a></li>
+                    <li><a href="#">Scholarship Opportunities</a></li>
+                </ul>
+            </aside>
+        </main>
+
+        <!-- Footer Section -->
+        <footer>
+            <p>&copy; 2023 Student Portal - All rights reserved</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple JavaScript to show the value of the range input
+        const ratingSlider = document.getElementById('rating');
+        const ratingOutput = document.getElementById('ratingValue');
+        
+        ratingSlider.addEventListener('input', function() {
+            ratingOutput.value = ratingSlider.value;
+        });
+    </script>
+</body>
+</html>
